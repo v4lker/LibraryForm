@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="library_primary">#22665D</color>
+    <color name="library_secondary">#A5D6A7</color>
+    <color name="library_background">#F5F7F5</color>
+    <color name="splash_background">#174D48</color>
+</resources>
