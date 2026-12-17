@@ -35,18 +35,21 @@ class BookFormFragment : Fragment() {
 
         binding.saveButton.setOnClickListener {
 
-            val title = binding.titleEditText.text.toString()
-            val author = binding.authorEditText.text.toString()
+            val title = binding.titleEditText.text.toString().trim()
+            val author = binding.authorEditText.text.toString().trim()
             val rating = binding.ratingEditText.text.toString()
+                .replace(',', '.').toDoubleOrNull()
 
-            if (title.isNotEmpty() &&
-                author.isNotEmpty() &&
-                rating.isNotEmpty()
-            ) {
-
+            if (rating == null || rating !in 0.0..5.0) {
+                binding.ratingEditText.error = getString(R.string.invalid_rating)
+            } else if (title.isNotEmpty() && author.isNotEmpty()) {
+                BookStore(requireContext()).add(Book(title, author, rating))
+                binding.titleEditText.text?.clear()
+                binding.authorEditText.text?.clear()
+                binding.ratingEditText.text?.clear()
                 Snackbar.make(
                     binding.root,
-                    "Книга \"$title\" введена!",
+                    getString(R.string.saved, title),
                     Snackbar.LENGTH_LONG
                 ).show()
 
@@ -66,3 +69,4 @@ class BookFormFragment : Fragment() {
         _binding = null
     }
 }
+

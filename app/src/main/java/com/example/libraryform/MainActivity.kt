@@ -2,6 +2,8 @@
 package com.example.libraryform
 
 import android.os.Bundle
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
 import androidx.fragment.app.FragmentActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.libraryform.databinding.ActivityMainBinding
@@ -19,14 +21,8 @@ class MainActivity : FragmentActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        if (savedInstanceState == null) {
-
-            supportFragmentManager.beginTransaction()
-                .replace(
-                    binding.fragmentContainer.id,
-                    BookFormFragment()
-                )
-                .commit()
-        }
+        val host = supportFragmentManager
+            .findFragmentById(R.id.fragmentContainer) as NavHostFragment
+        binding.navigation.setupWithNavController(host.navController)
     }
 }
